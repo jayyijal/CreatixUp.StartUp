@@ -1,0 +1,533 @@
+/* ========================
+   RESET & BASE
+======================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0a0a0a; /* Hitam pekat premium */
+  color: #ffffff;
+  overflow-x: hidden; /* Mencegah geser kanan-kiri yang bocor */
+}
+
+/* ========================
+   LENIS SMOOTH SCROLL SETUP
+======================== */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ========================
+   PREMIUM PRELOADER COUNTER
+======================== */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #ffffff;
+  z-index: 9999;
+  /* Tambahan ini untuk menengahkan logo */
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+
+/* Desain Logo Tengah */
+.preloader-text-center {
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #000000;
+}
+
+.preloader-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
+  right: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: #000000;
+}
+
+.loading-text {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #000000;
+  margin-bottom: 1vw;
+}
+
+.counter-text {
+  font-size: 4vw;
+  font-weight: 900;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums; 
+}
+
+/* ========================
+   NAVBAR
+======================== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 8%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.btn-contact {
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #7b2cbf; /* Warna aksen Ungu */
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-contact:hover {
+  background-color: #9d4edd;
+}
+
+/* ========================
+   HERO SECTION
+======================== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%;
+}
+
+.hero-title {
+  font-size: 80px;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 20px;
+  
+  /* PERSIAPAN GSAP: Teks disembunyikan dan diturunkan posisinya */
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.accent {
+  color: #7b2cbf; /* Warna neon ungu pada kata "Digital" */
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  color: #a3a3a3;
+  max-width: 600px;
+  
+  /* PERSIAPAN GSAP */
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ========================
+   ABOUT / STATEMENT SECTION
+======================== */
+.about-section {
+  background-color: #e5e5e5; /* Terang untuk contrast shock */
+  padding: 150px 8%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.about-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.about-huge-text {
+  font-size: 90px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: #050505; /* Teks Hitam Tajam */
+}
+
+/* KUNCI EFEK MASKING */
+.line-mask {
+  overflow: hidden; /* Menyembunyikan apa pun yang keluar dari kotak ini */
+  padding-bottom: 5px; /* Mencegah ujung bawah huruf 'g' terpotong */
+}
+
+.line-text {
+  display: block;
+  /* GSAP akan menarik ini dari bawah (yPercent: 110) ke atas (0) */
+}
+
+/* Teks Penjelasan Kecil */
+.about-small-text {
+  align-self: flex-end; /* Memaksa ke kanan bawah */
+  max-width: 400px;
+  color: #333;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.btn-dark {
+  margin-top: 25px;
+  background-color: #050505;
+  color: #fff;
+  border: none;
+  padding: 15px 30px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-dark:hover {
+  background-color: #7b2cbf;
+}
+
+/* RESPONSIVE UNTUK HP (Taruh di dalam @media max-width 768px jika sudah ada) */
+@media (max-width: 768px) {
+  .about-huge-text { font-size: 50px; }
+  .about-small-text { align-self: flex-start; margin-top: 20px; }
+}
+
+/* ========================
+   SERVICES SECTION
+======================== */
+.services {
+  padding: 100px 8%;
+  background-color: #050505; /* Sedikit lebih gelap dari Hero */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-title {
+  font-size: 50px;
+  font-weight: 800;
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+.services-container {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+}
+
+.service-card {
+  background-color: #000000;
+  border: 1px solid #000000;
+  padding: 40px;
+  border-radius: 16px;
+  flex: 1;
+  /* GANTI INI: Hanya berikan izin CSS untuk menganimasikan warna dan bayangan */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek menyala saat di-hover mouse */
+.service-card:hover {
+  border-color: #7b2cbf;
+  box-shadow: 0 15px 30px rgba(123, 44, 191, 0.15);
+  /* HAPUS transform: translateY(-10px) di sini agar tidak berantem dengan GSAP */
+}
+
+.service-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.service-card p {
+  color: #a3a3a3;
+  line-height: 1.6;
+}
+
+/* ========================
+   INFINITE MARQUEE
+======================== */
+.marquee-section {
+  padding: 80px 0;
+  background-color: #0a0a0a;
+  overflow: hidden; /* Mencegah layar bisa di-scroll ke kanan/kiri */
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content; /* Biar wadahnya menyesuaikan panjang teks */
+}
+
+.marquee-track h2 {
+  font-size: 100px; /* Ukuran raksasa */
+  font-weight: 900;
+  white-space: nowrap; /* Mencegah teks turun ke baris baru */
+  
+  /* Gaya Outline Transparan Khas Agensi */
+  color: transparent;
+  -webkit-text-stroke: 2px #444; /* Warna garis pinggir abu-abu gelap */
+  transition: 0.3s;
+}
+
+/* Saat mouse mengenai teks, warnanya menyala jadi ungu neon */
+.marquee-track h2:hover {
+  color: #7b2cbf;
+  -webkit-text-stroke: 2px #7b2cbf;
+}
+
+/* ========================
+   FEATURED WORK (EFEK WAH)
+======================== */
+.featured-work {
+  height: 150vh; /* Sengaja dibikin sangat tinggi biar scroll-nya panjang */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050505;
+}
+
+.reveal-container {
+  position: relative;
+  width: 80%;
+  height: 80vh;
+  overflow: hidden;
+  /* KUNCI WAH 1: Gambar dipotong sisinya, cuma nyisa kotak kecil di tengah */
+  clip-path: inset(35% 35% 35% 35%); 
+  border-radius: 20px;
+}
+
+.reveal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* KUNCI WAH 2: Gambar di-zoom in sangat besar di awal */
+  transform: scale(1.6);
+}
+
+.reveal-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8vw;
+  font-weight: 900;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1;
+  /* Efek teks transparan menyesuaikan background */
+  mix-blend-mode: overlay; 
+  opacity: 0; /* Sembunyi dulu */
+}
+
+/* ========================
+   CONTACT & FOOTER
+======================== */
+.contact-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  /* Kita biarkan transparan agar mengikuti warna Body nanti */
+}
+
+.contact-title {
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  /* Warna awal putih, nanti diubah oleh GSAP */
+  color: #ffffff; 
+}
+
+.accent-dark {
+  color: #7b2cbf; /* Ungu neon andalan kita */
+}
+
+.contact-desc {
+  font-size: 22px;
+  color: #888;
+  margin-bottom: 50px;
+}
+
+.btn-huge {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+  background-color: #0a0a0a;
+  padding: 25px 60px;
+  border-radius: 50px;
+  border: 2px solid #222;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Animasi membal */
+}
+
+.btn-huge:hover {
+  background-color: #7b2cbf;
+  border-color: #7b2cbf;
+  box-shadow: 0 20px 40px rgba(123, 44, 191, 0.3);
+  /* Baris transform dihapus biar dikendalikan GSAP */
+}
+
+/* ========================
+   MOBILE OPTIMIZATION (HP)
+======================== */
+@media (max-width: 768px) {
+  /* 1. Navbar Lebih Ramping */
+  nav {
+    padding: 20px 5%;
+  }
+  .logo { font-size: 20px; }
+  .btn-contact { padding: 8px 18px; font-size: 14px; }
+
+  /* 2. Ukuran Teks Hero Dikecilkan */
+  .hero-title { font-size: 45px; }
+  .hero-subtitle { font-size: 16px; }
+
+  /* 3. Kotak Layanan Ditumpuk ke Bawah */
+  .services-container {
+    flex-direction: column; /* Mengubah jejeran samping jadi atas-bawah */
+    gap: 20px;
+  }
+  .section-title { font-size: 35px; margin-bottom: 30px; }
+  .service-card { padding: 25px; }
+
+  /* 4. Marquee & Featured Work Disesuaikan */
+  .marquee-track h2 { font-size: 50px; }
+  .reveal-container { width: 95%; height: 60vh; }
+  .reveal-text { font-size: 15vw; }
+
+  /* 5. Area Final (Contact) */
+  .contact-title { font-size: 40px; }
+  .contact-desc { font-size: 18px; margin-bottom: 30px; }
+  .btn-huge { padding: 18px 40px; font-size: 16px; }
+}
+
+/* ========================
+   PORTFOLIO GRID ANIMATION
+======================== */
+.portfolio-wrap {
+  min-height: 240vh; /* Memberikan ruang panjang untuk men-scroll animasi */
+  background: #050505;
+  position: relative;
+}
+
+.portfolio-content {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  place-items: center;
+  align-content: center;
+  position: sticky; /* Kunci agar konten menempel saat di-scroll */
+  top: 0;
+  overflow: hidden;
+}
+
+.grid {
+  --offset: 0;
+  --container-width: 1600px;
+  --gap: clamp(10px, 7.35vw, 80px);
+  width: var(--container-width);
+  max-width: 90%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 Kolom */
+  grid-template-rows: repeat(3, auto);   /* 3 Baris */
+  gap: var(--gap);
+  margin: 0 auto;
+  align-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Modifikasi translasi dari sumber aslinya */
+}
+
+/* Layering menggunakan Subgrid */
+.grid > .layer {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  /* Persiapan GSAP: sembunyikan dan kecilkan layer di awal */
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* Penempatan Posisi Kolom Layer */
+.grid > .layer:nth-of-type(1) div:nth-of-type(odd) { grid-column: 1; }
+.grid > .layer:nth-of-type(1) div:nth-of-type(even) { grid-column: -2; }
+.grid > .layer:nth-of-type(2) div:nth-of-type(odd) { grid-column: calc(2 + var(--offset)); }
+.grid > .layer:nth-of-type(2) div:nth-of-type(even) { grid-column: calc(-3 - var(--offset)); }
+.grid > .layer:nth-of-type(3) div:first-of-type { grid-column: calc(3 + var(--offset)); grid-row: 1; }
+.grid > .layer:nth-of-type(3) div:last-of-type { grid-column: calc(3 + var(--offset)); grid-row: -1; }
+
+.grid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* Gambar Utama Tengah */
+.grid .scaler {
+  position: relative;
+  grid-area: 2 / calc(3 + var(--offset));
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.scaler img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  border-radius: 1rem;
+  width: 100vw; /* Ukuran awal selebar layar penuh */
+  height: 100vh;
+}
